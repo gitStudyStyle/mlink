@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_messages_title">문자재전송</string>
+    <string-array name="feature_messages_tabs">
+        <item>SMS</item>
+        <item>LMS</item>
+    </string-array>
+    <string name="feature_messages_send_message">전송</string>
+    <string name="feature_messages_empty_destination_number">수신 번호가 없습니다.</string>
+    <string name="feature_messages_send_complete">전송하였습니다.</string>
+</resources>

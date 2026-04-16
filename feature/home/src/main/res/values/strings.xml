@@ -1,0 +1,5 @@
+<resources>
+    <string name="feature_home_user_name_postfix">님</string>
+    <string name="feature_home_greeting">안녕하세요!</string>
+    <string name="feature_home_default_company_name">MetaHUB</string>
+</resources>

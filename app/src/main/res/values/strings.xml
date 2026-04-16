@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Mlink</string>
+
+    <string name="app_common_dialog_title">안내</string>
+    <string name="app_common_dialog_confirm">확인</string>
+    <string name="app_common_dialog_cancel">취소</string>
+    <string name="app_finish_activity_text">앱을 종료하시겠습니까?</string>
+    <string name="app_token_expired_text">토큰이 만료되어 로그아웃되었습니다</string>
+</resources>

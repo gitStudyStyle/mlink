@@ -1,0 +1,13 @@
+<resources>
+    <string name="core_designsystem_string_holder">Mlink String Holder</string>
+    <string name="core_designsystem_navigation_home">홈</string>
+    <string name="core_designsystem_navigation_customers">고객관리</string>
+    <string name="core_designsystem_navigation_calls">통화관리</string>
+    <string name="core_designsystem_navigation_recordings">녹취관리</string>
+    <string name="core_designsystem_navigation_recorder">대면녹취</string>
+    <string name="core_designsystem_tab_all">전체</string>
+    <string name="core_designsystem_tab_normal">일반</string>
+    <string name="core_designsystem_tab_face_to_face">대면</string>
+    <string name="core_designsystem_dialog_button_confirm">확인</string>
+    <string name="core_designsystem_dialog_button_cancel">취소</string>
+</resources>

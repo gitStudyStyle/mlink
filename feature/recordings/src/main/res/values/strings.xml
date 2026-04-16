@@ -1,0 +1,19 @@
+<resources>
+    <string name="feature_recordings_title">녹취관리</string>
+    <!-- TODO: 대면건 서버 개발 완료 후 주석 해제 -->
+    <!--
+    <string-array name="feature_recordings_tabs">
+        <item>전체</item>
+        <item>일반</item>
+        <item>대면</item>
+    </string-array>
+    -->
+    <string-array name="feature_recordings_tabs">
+        <item>녹취 재전송 리스트</item>
+    </string-array>
+    <string name="feature_recordings_customer_name">고객명</string>
+    <string name="feature_recordings_customer_name_stringholder">고객명을 입력하세요</string>
+    <string name="feature_recordings_send_file">전송</string>
+    <string name="feature_recordings_upload_success">업로드 완료</string>
+    <string name="feature_recordings_upload_failed">업로드 실패</string>
+</resources>

@@ -1,0 +1,27 @@
+<resources>
+    <string name="feature_settings_title">환경설정</string>
+    <string name="feature_settings_server_address_title">서버 주소</string>
+    <string name="feature_settings_server_address">211.47.160.216</string>
+    <string name="feature_settings_server_port_title">서버 포트</string>
+    <string name="feature_settings_server_port">9090</string>
+    <string name="feature_settings_recording_file_location">자동 녹음 파일 경로</string>
+    <string name="feature_settings_auto_sending">자동 전송</string>
+    <string name="feature_settings_auto_sending_delay">자동 전송 딜레이</string>
+    <string-array name="feature_settings_auto_sending_delay">
+        <item>0초</item>
+        <item>0.5초</item>
+        <item>1초</item>
+        <item>1.5초</item>
+        <item>2초</item>
+        <item>2.5초</item>
+        <item>3초</item>
+    </string-array>
+    <string name="feature_settings_popup">팝업</string>
+    <string name="feature_settings_company_name_stringholder">이곳에 업체명을 입력하세요.</string>
+    <string name="feature_settings_save">저장</string>
+    <string name="feature_settings_success_save_settings">설정을 저장하였습니다.</string>
+    <string name="feature_settings_dialog_title">안내</string>
+    <string name="feature_settings_dialog_text">서비스를 이용하기 위해 오버레이 권한이 필요합니다.</string>
+    <string name="feature_settings_dialog_button_confirm">확인</string>
+    <string name="feature_settings_dialog_button_cancel">취소</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="feature_call_history_title">통화관리</string>
+    <string name="feature_call_history_search_textfield_placeholder">전화번호를 입력하세요</string>
+    <string name="feature_call_history_not_found_recording_file">일치하는 녹음 파일이 없습니다.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_customer_management_title">고객관리</string>
+    <string-array name="feature_customer_management_tabs">
+        <item>고객정보</item>
+        <item>통화이력</item>
+    </string-array>
+    <string name="feature_customer_management_customer_name">고객명</string>
+    <string name="feature_customer_management_customer_representation_number">대표번호</string>
+    <string name="feature_customer_management_customer_other_number">기타번호</string>
+    <string name="feature_customer_management_customer_memo">비고</string>
+    <string name="feature_customer_management_invalid_customer">유효한 고객이 아닙니다.</string>
+    <string name="feature_customer_management_not_found_recording_file">일치하는 녹음 파일이 없습니다.</string>
+</resources>

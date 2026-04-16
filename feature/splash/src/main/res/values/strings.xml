@@ -1,0 +1,10 @@
+<resources>
+    <string name="feature_splash_slogan">모바일 CRM으로 기분 좋아지게!</string>
+    <string name="feature_splash_default_company_name">MetaHUB</string>
+    <string name="feature_splash_permission_dialog_confirm">확인</string>
+    <string name="feature_splash_permission_dialog_runtime_title">필수 권한 안내</string>
+    <string name="feature_splash_permission_dialog_runtime_text">서비스 이용을 위해 권한을 허용해 주시기 바랍니다.</string>
+    <string name="feature_splash_permission_dialog_overlay_title">다른 앱 위에 표시</string>
+    <string name="feature_splash_permission_dialog_overlay_text">서비스 이용을 위해 권한을 허용해 주시기 바랍니다.</string>
+    <string name="feature_splash_fcm_token_error_dialog_text">앱 초기화 중 오류가 발생하였습니다.\n앱을 다시 실행해주세요.</string>
+</resources>

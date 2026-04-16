@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "794261154776",
+    "project_id": "metahub-mlink-2175a",
+    "storage_bucket": "metahub-mlink-2175a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794261154776:android:4e40cf91b892bcafc5a0ad",
+        "android_client_info": {
+          "package_name": "kr.co.meta_m.metahub_mlink"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXJuWr9aqzU9YE7e8ImT3-siB0CoEAqOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:794261154776:android:3adaeea1635565cfc5a0ad",
+        "android_client_info": {
+          "package_name": "kr.co.meta_m.metahub_mlink.beta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCXJuWr9aqzU9YE7e8ImT3-siB0CoEAqOc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

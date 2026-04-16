@@ -1,0 +1,5 @@
+<resources>
+    <string name="feature_resend_files_title">파일 재전송</string>
+    <string name="feature_resend_files_file_name">파일명</string>
+    <string name="feature_resend_files_resend">재전송</string>
+</resources>

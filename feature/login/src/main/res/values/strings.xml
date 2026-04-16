@@ -1,0 +1,8 @@
+<resources>
+    <string name="feature_login_default_company_name">MetaHUB</string>
+    <string name="feature_login_id_string_holder">ID를 입력하세요.</string>
+    <string name="feature_login_password_string_holder">PW를 입력하세요.</string>
+    <string name="feature_login_login_button">로그인</string>
+    <string name="feature_login_save_id">아이디 저장</string>
+    <string name="feature_login_dialog_confirm_button">확인</string>
+</resources>

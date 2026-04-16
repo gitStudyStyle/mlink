@@ -1,0 +1,5 @@
+<resources>
+    <string name="core_ui_mlink_m">M</string>
+    <string name="core_ui_mlink_link">link</string>
+    <string name="core_ui_empty_list">항목이 없습니다.</string>
+</resources>

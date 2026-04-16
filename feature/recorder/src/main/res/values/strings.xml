@@ -1,0 +1,20 @@
+<resources>
+    <string name="feature_recorder_title">대면녹취</string>
+    <string name="feature_recorder_state_idle">녹음</string>
+    <string name="feature_recorder_state_recording">녹음중</string>
+    <string name="feature_recorder_state_complete">녹음완료</string>
+    <string name="feature_recorder_start_recording">녹음시작</string>
+    <string name="feature_recorder_stop_recording">녹음정지</string>
+    <string name="feature_recorder_file_upload">파일업로드</string>
+    <string name="feature_recorder_file_delete">파일삭제</string>
+    <string name="feature_recorder_reset">초기화</string>
+    <string name="feature_recorder_customer_name">고객명</string>
+    <string name="feature_recorder_customer_name_stringholder">고객명을 입력하세요</string>
+    <string name="feature_recorder_file_location">파일위치</string>
+    <string name="feature_recorder_duration_idle">00:00:00</string>
+    <string name="feature_recorder_notification_content_title">대면녹취</string>
+    <string name="feature_recorder_notification_content_string">녹음 중..</string>
+    <string name="feature_recorder_state_reset_dialog_title">파일을 삭제하시겠습니까?</string>
+    <string name="feature_recorder_file_send_dialog_send">전송</string>
+    <string name="feature_recorder_file_send_dialog_cancel">취소</string>
+</resources>
