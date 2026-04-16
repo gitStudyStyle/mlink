@@ -1,0 +1,139 @@
+const mqtt = require('mqtt');
+// const dayjs = require('dayjs');
+const { timestamp, uuidv7 } = require('./util');
+
+const client = {};
+
+/*
+    EXAMPLE for the publishing-with-ack:
+    const mqack = getClient('mqtt://localhost');
+    const res = await mqack.publishWithAck('SPDS/user-action/1/100',{
+        type: "fsm",
+        name: "SESSION_OPEN"
+    });
+*/
+class MqttClient {
+    constructor(brokerUrl) {
+        this.client = mqtt.connect(brokerUrl);
+        this.subscriptions = new Map();
+
+        this.client.on('message', (topic, message) => {
+            try {
+                const jj = JSON.parse(message.toString('utf8'));
+                // const handlers = this.subscriptions.get(topic) || [];
+                const handlers = this._findHandlerForTopic(topic);
+                // console.log(`[mqtt-message] type=${typeof message} ******************`);
+                // handlers.forEach(handler => handler(topic, jj));
+                handlers.forEach(handler => {
+                    try {
+                        handler(topic, jj);
+                    } catch(err) {
+                        console.log(`[mqtt-message] ERROR on handler(${topic}), ${err?.message ?? err} ******************`);
+                    }
+                });
+            } catch(err) {
+                console.log(`[MqttClient]@message, ERROR: ${err?.message ?? err}`);
+            }
+        });
+    }
+
+    /* jj should be JSON !! */
+    publish(topic, jj, options) {
+        return new Promise((resolve, reject) => {
+            jj.uuid = uuidv7();
+            // jj.timestamp = dayjs().format('YYYY-MM-DD HH:mm:ss.SSS');
+            jj.timestamp = timestamp();
+            this.client.publish(topic, JSON.stringify(jj), options, (err) => {
+                if (err) reject(err);
+                else resolve();
+            });
+        });
+    }
+
+    _findHandlerForTopic(topic) {
+        for (const pattern of this.subscriptions.keys()) {
+          const regexPattern = new RegExp('^' + pattern
+            .replace(/([.+^${}()|[\]\\])/g, '\\$1') // Escape regex special characters
+            .replace(/\/\+/g, '/[^/]+') // Replace '+' with regex for single level
+            .replace(/\/#/g, '(/.*)?') + '$'); // Replace '#' with regex for multi-level
+      
+          if (regexPattern.test(topic)) {
+            return this.subscriptions.get(pattern);
+          }
+        }
+        return [];
+    }
+
+    subscribe(topic, options) {
+        return new Promise((resolve, reject) => {
+            this.client.subscribe(topic, options, (err) => {
+                if (err) reject(err);
+                else resolve();
+            });
+        });
+    }
+
+    addTopicHandler(topic, handler) {
+        if (!this.subscriptions.has(topic)) {
+            this.subscriptions.set(topic, []);
+        }
+        this.subscriptions.get(topic).push(handler);
+    }
+
+    removeTopicHandler(topic, handler) {
+        const handlers = this.subscriptions.get(topic);
+        if (handlers) {
+            const index = handlers.indexOf(handler);
+            if (index !== -1) {
+                handlers.splice(index, 1);
+            }
+        }
+    }
+
+    publishWithAck(requestTopic, msg, timeout = 5000) {
+        const { promise, resolve, reject } = Promise.withResolvers();
+        const uuid = uuidv7();
+        const ackTopic = `ACK/${uuid}`;
+
+        msg.uuid = uuidv7();
+        msg.ack = true;
+        msg.ackTimeout = timeout;
+
+        const handler = (topic, message) => {
+            clearTimeout(timer);
+            this.removeTopicHandler(ackTopic, handler);
+            resolve(JSON.parse(message.toString()));
+        };
+
+        this.addTopicHandler(ackTopic, handler);
+
+        const timer = setTimeout(() => {
+            this.removeTopicHandler(ackTopic, handler);
+            reject(new Error('Timeout: No acknowledgment received within the specified time.'));
+        }, timeout);
+
+        Promise.all([
+            this.publish(requestTopic, JSON.stringify(msg), { qos: 1 }),
+            this.subscribe(ackTopic, { qos: 1 })
+        ]).catch(err => {
+            clearTimeout(timer);
+            this.removeTopicHandler(ackTopic, handler);
+            reject(err);
+        });
+
+        return promise;
+    }
+}
+
+function getClient(url) {
+    if(client[url]) return client[url];
+    try {
+        const tt = new MqttClient(url);
+        client[url] = tt;
+    } catch(err) {
+        console.log(`[mqtt-ack:getClient] ERROR: ${err?.message ?? err}`);
+    }
+    return client[url];
+}
+
+module.exports = getClient;
